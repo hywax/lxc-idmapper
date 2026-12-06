@@ -17,7 +17,7 @@ function createIdMap(matches: MapperMatch[]): string[] {
     if (index === 0) {
       buffer.push(`0 100000 ${containerId}`)
     } else if (matches[index].containerId !== matches[index - 1].containerId + 1) {
-      buffer.push(`${matches[index - 1].containerId + 1} ${matches[index - 1].containerId + 100001} ${containerId - matches[index - 1].containerId}`)
+      buffer.push(`${matches[index - 1].containerId + 1} ${matches[index - 1].containerId + 100001} ${containerId - matches[index - 1].containerId - 1}`)
     }
 
     buffer.push(`${containerId} ${hostId} 1`)
@@ -31,7 +31,7 @@ function createIdMap(matches: MapperMatch[]): string[] {
 }
 
 function createSubId(matches: MapperMatch[]): string[] {
-  return matches.map((match) => `root:${match.containerId}:1`)
+  return matches.map((match) => `root:${match.hostId}:1`)
 }
 
 function sortMatches(matches: MapperMatch[]): MapperMatch[] {
